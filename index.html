@@ -1,0 +1,110 @@
+<!--
+
+正版声明:
+
+mcjs.link 是 MCJS 唯一官方网站
+
+MCJS 的官方授权域名如下：
+mcjs.link —  MCJS 官方网站主页
+144449.xyz — MCJS 静态 CDN 资源
+mcjs-r2.pages.dev — 合作伙伴官方镜像站
+
+除此列表之外的任何域名均为未经授权的盗版网站！（部分 MCJS 已弃用的旧域名均会自动跳转至正版官网 mcjs.link）
+
+近期出现了网址和内容很像 MCJS 的假冒钓鱼网站，
+请您仔细检查浏览器地址栏显示的网址域名，如果为非官方，请立刻退出！
+
+任何其他非官方域名的网站均为假冒钓鱼网站！谨防上当受骗！
+请各位玩家相互转告，维护健康的开源社区环境，拒绝盗版网站！
+
+本网站是纯静态 HTML 网站，我们不会收集或上传任何的用户信息，MCJS 严格遵守您所在地的法律法规，MCJS 上不会有任何的诈骗等违规内容，MCJS 永久免费不会向您收费。
+
+Note:
+
+This website is available only to users in mainland China. We do not provide support to users in other regions. Users in other regions are prohibited from using this website, and we have blocked all overseas IP addresses.
+
+There is no game-related code in this repository. All code is sourced from eaglercraft.com. If you have any questions, please contact them.
+
+We are not affiliated with Minecraft, Mojang, or Microsoft. This website is for educational purposes only. We do not host any games on our servers nor do we condone piracy.
+
+-->
+
+<!DOCTYPE html>
+<html lang="zh-CN" style="width:100%;height:100%;">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+	<meta name="description" content="webmc" />
+	<meta name="keywords" content="mcjs.link, mcjs, webmc" />
+	<title>MCJS 1.12.2 WASM</title>
+	<link type="image/png" rel="shortcut icon" href="/favicon.png" />
+	<script type="text/javascript">
+		"use strict";
+		(function () {
+			'use strict'; function g(a) { console.log("LoaderBootstrap: [INFO] " + a) } function n(a) { console.log("LoaderBootstrap: [WARN] " + a) } function q(a) { console.error("LoaderBootstrap: [ERROR] " + a) } var r = null;
+			function u() {
+				const a = []; for (var c = 0; 64 > c; ++c)a["ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".charCodeAt(c)] = c; a[45] = 62; a[95] = 63; return function (b, d) {
+					var e = b.length - d; if (0 < e % 4) throw Error("Invalid string. Length must be a multiple of 4"); var f = b.indexOf("=", d); f = -1 === f ? e : f - d; e = [f, f === e ? 0 : 4 - f % 4]; var l = e[0]; e = e[1]; f = new Uint8Array(3 * (l + e) / 4 - e); var h = 0; l = (0 < e ? l - 4 : l) + d; var k; for (k = d; k < l; k += 4)d = a[b.charCodeAt(k)] << 18 | a[b.charCodeAt(k + 1)] << 12 | a[b.charCodeAt(k + 2)] << 6 | a[b.charCodeAt(k +
+						3)], f[h++] = d >> 16 & 255, f[h++] = d >> 8 & 255, f[h++] = d & 255; 2 === e ? (d = a[b.charCodeAt(k)] << 2 | a[b.charCodeAt(k + 1)] >> 4, f[h++] = d & 255) : 1 === e && (d = a[b.charCodeAt(k)] << 10 | a[b.charCodeAt(k + 1)] << 4 | a[b.charCodeAt(k + 2)] >> 2, f[h++] = d >> 8 & 255, f[h++] = d & 255); return f.buffer
+				}
+			} function v() { return new Promise(function (a) { setTimeout(a, 20) }) }
+			function w(a) { return new Promise(function (c) { const b = new Image; b.addEventListener("load", c); b.addEventListener("error", function () { n("Failed to preload image: " + a); c() }); b.src = a; setTimeout(c, 50) }) } function x(a) { return new Promise(function (c) { fetch(a, { cache: "force-cache" }).then(function (b) { return b.arrayBuffer() }).then(c).catch(function (b) { q("Failed to fetch URL! " + b); c(null) }) }) }
+			function y(a) { return a.startsWith("data:application/octet-stream;base64,") ? new Promise(function (c) { x(a).then(function (b) { if (b) c(b); else { n("Failed to decode base64 via fetch, doing it the slow way instead..."); try { r ||= u(); var d = r(a, 37); c(d) } catch (e) { q("Failed to decode base64! " + e), c(null) } } }) }) : x(a) }
+			function z(a, c) { const b = document.createElement("h2"); b.style.color = "#AA0000"; b.style.padding = "25px"; b.style.fontFamily = "sans-serif"; b.style.marginBlock = "0px"; b.appendChild(document.createTextNode(c)); a.appendChild(b); c = document.createElement("h4"); c.style.color = "#AA0000"; c.style.padding = "25px"; c.style.fontFamily = "sans-serif"; c.style.marginBlock = "0px"; c.appendChild(document.createTextNode("Try again later")); a.style.backgroundColor = "white"; a.appendChild(c) }
+			window.main = async function () {
+				if ("undefined" === typeof window.eaglercraftXOpts) q("window.eaglercraftXOpts is not defined!"), alert("window.eaglercraftXOpts is not defined!"); else {
+					var a = window.eaglercraftXOpts.container; if ("string" !== typeof a) q("window.eaglercraftXOpts.container is not a string!"), alert("window.eaglercraftXOpts.container is not a string!"); else {
+						var c = window.eaglercraftXOpts.assetsURI; if ("string" !== typeof c) if ("object" === typeof c && "object" === typeof c[0] && "string" === typeof c[0].url) c = c[0].url;
+						else { q("window.eaglercraftXOpts.assetsURI is not a string!"); alert("window.eaglercraftXOpts.assetsURI is not a string!"); return } c.startsWith("data:") && delete window.eaglercraftXOpts.assetsURI; var b = document.getElementById(a); if (b) {
+							for (; a = b.lastChild;)b.removeChild(a); a = document.createElement("div"); a.style.width = "100%"; a.style.height = "100%"; a.innerHTML = "正在下载资源文件...（文件较大，下载可能较久，请耐心等待）\n";
+							b.appendChild(a); await v(); c.startsWith("data:") ? (g('Downloading EPW file "<data: ' + c.length + ' chars>"...'), c = await y(c)) : (g('Downloading EPW file "' + c + '"...'), c = await x(c)); var d = !1; c ? 384 > c.byteLength && (q("The EPW file is too short"), d = !0) : d = !0; if (d) b.removeChild(a), z(b, "Failed to download EPW file!"), q("Failed to download EPW file!"); else {
+								var e = new DataView(c); if (608649541 !== e.getUint32(0, !0) || 1297301847 !== e.getUint32(4, !0)) q("The file is not an EPW file"), d = !0; var f = c.byteLength; e.getUint32(8,
+									!0) !== f && (q("The EPW file is the wrong length"), d = !0); if (d) b.removeChild(a), z(b, "EPW file is invalid!"), q("EPW file is invalid!"); else {
+										var l = new TextDecoder("utf-8"), h = e.getUint32(100, !0), k = e.getUint32(104, !0), m = e.getUint32(108, !0), p = e.getUint32(112, !0); if (0 > h || h + k > f || 0 > m || m + p > f) q("The EPW file contains an invalid offset (component: splash)"), d = !0; if (d) b.removeChild(a), z(b, "EPW file is invalid!"), q("EPW file is invalid!"); else {
+											h = new Uint8Array(c, h, k); m = new Uint8Array(c, m, p); l = URL.createObjectURL(new Blob([h],
+												{ type: l.decode(m) })); await w(l); g("Loaded splash img: " + l); a.style.background = 'center / contain no-repeat url("' + l + '"), 0px 0px / 1000000% 1000000% no-repeat url("' + l + '") white'; await v(); p = e.getUint32(164, !0); h = e.getUint32(168, !0); m = e.getUint32(180, !0); e = e.getUint32(184, !0); if (0 > p || p + h > f || 0 > m || m + e > f) q("The EPW file contains an invalid offset (component: loader)"), d = !0; if (d) b.removeChild(a), z(b, "EPW file is invalid!"), q("EPW file is invalid!"); else {
+													a = new Uint8Array(c, p, h); a = URL.createObjectURL(new Blob([a],
+														{ type: "text/javascript;charset=utf-8" })); g("Loaded loader.js: " + l); d = new Uint8Array(c, m, e); d = URL.createObjectURL(new Blob([d], { type: "application/wasm" })); g("Loaded loader.wasm: " + d); f = {}; for (const [t, A] of Object.entries(window.eaglercraftXOpts)) "container" !== t && "assetsURI" !== t && (f[t] = A); window.__eaglercraftXLoaderContextPre = { rootElement: b, eaglercraftXOpts: f, theEPWFileBuffer: c, loaderWASMURL: d, splashURL: l }; g("Appending loader.js to document..."); b = document.createElement("script"); b.type = "text/javascript";
+													b.src = a; document.head.appendChild(b)
+												}
+										}
+									}
+							}
+						} else b = 'window.eaglercraftXOpts.container "' + a + '" is not a known element id!', q(b), alert(b)
+					}
+				}
+			};
+		}).call(this);
+		window.addEventListener("load", function () {
+			var relayId = 3;
+			window.eaglercraftXOpts = {
+				demoMode: false,
+				container: "game_frame",
+				assetsURI: "assets.epw",
+				worldsDB: "worlds",
+				logInvalidCerts: false,
+				crashOnUncaughtExceptions: false,
+				allowUpdateDL: false,
+				allowUpdateSvc: false,
+				allowFNAWSkins: false,
+				allowVoiceClient: false,
+				checkRelaysForUpdates: false,
+				enableMinceraft: false,
+				showBootMenuOnLaunch: false,
+				allowBootMenu: false,
+				relays: [
+					{ addr: "wss://relay.deev.is/", comment: "lax1dude relay #1", primary: relayId === 0 },
+					{ addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay #2", primary: relayId === 1 },
+					{ addr: "wss://relay.shhnowisnottheti.me/", comment: "ayunami relay #1", primary: relayId === 2 },
+					{ addr: "wss://relay.mcjs.link/", comment: "MCJS Public Remote Relay", primary: relayId === 3 }
+				]
+			};
+			main();
+		});
+	</script>
+</head>
+
+<body style="margin:0px;width:100%;height:100%;overflow:hidden;background-color:antiquewhite;" id="game_frame"><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "320df8b1652c43f5956a82109dec39e6"}'></script><!-- Cloudflare Pages Analytics --></body>
+
+</html>
